@@ -1,0 +1,134 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Erasmus Mundus Application Tracker</title>
+<meta name="claude:search" content="A deadline-sorted tracker of Erasmus Mundus master's programmes. Open a programme to see its window, English requirement, document checklist and a link to the official site.">
+<style>
+:root{box-sizing:border-box;--bg:#eef1f6;--card:#fff;--ink:#14213d;--mute:#53607a;--line:#c9d1e0;--good:#17694a;--mid:#8a5a00;--bad:#a52a2a;color-scheme:light;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1525;--card:#172138;--ink:#e8edf8;--mute:#a4b0c9;--line:#2c3a5a;--good:#6fd3a6;--mid:#f0bd55;--bad:#ff9a90;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1525;--card:#172138;--ink:#e8edf8;--mute:#a4b0c9;--line:#2c3a5a;--good:#6fd3a6;--mid:#f0bd55;--bad:#ff9a90;color-scheme:dark}
+*{box-sizing:inherit}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:820px;margin:auto;padding:20px 14px}h1{font-size:1.8rem;margin:0 0 6px}p{margin:6px 0}.m{color:var(--mute);font-size:.88rem}
+select{font:inherit;padding:6px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:6px;margin:8px 8px 8px 0;max-width:100%}
+details{background:var(--card);border-bottom:1px solid var(--line)}summary{display:grid;grid-template-columns:84px 1fr auto;gap:10px;padding:12px;cursor:pointer;align-items:center}
+.d{font-weight:700;font-variant-numeric:tabular-nums;line-height:1.2}.d small{display:block;font-weight:400;color:var(--mute)}
+.s{font-weight:700}.g{color:var(--good)}.y{color:var(--mid)}.r{color:var(--bad)}
+.b{padding:0 14px 14px;overflow-wrap:anywhere}a.go{display:inline-block;margin-top:8px;padding:8px 14px;background:var(--ink);color:var(--card);border-radius:6px;text-decoration:none}ul{margin:4px 0;padding-left:20px}
+header.h{background:#14213d;color:#fff;border-radius:14px;padding:18px}header.h .m{color:#c7d2ea}
+.stats{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.stats span{background:#ffffff1c;border-radius:8px;padding:6px 12px}
+progress{width:100%;height:8px;accent-color:var(--good)}input#q{font:inherit;width:100%;padding:9px;margin-top:10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+details{border:1px solid var(--line);border-radius:10px;margin:8px 0}details.done{border-left:6px solid var(--good)}
+fieldset{border:1px solid var(--line);border-radius:8px;margin:10px 0}label{display:flex;gap:10px;padding:5px 0;cursor:pointer}input[type=checkbox]{width:20px;height:20px;flex:none}
+button{font:inherit;padding:8px 14px;margin:8px 8px 0 0;border-radius:6px;border:1px solid var(--good);background:var(--good);color:var(--card);cursor:pointer}button:disabled{opacity:.4;cursor:default}
+textarea{font:inherit;width:100%;margin-top:8px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:8px}
+.p{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin:10px 0}.p label{display:block;font-size:.85rem}.p input,.min{font:inherit;width:100%;padding:7px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:6px}
+:root{--acc:#3346d3}@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--acc:#9aa8ff}}:root[data-theme="dark"]{--acc:#9aa8ff}
+main{max-width:1040px}header.h{background:linear-gradient(135deg,#14213d,#3346d3);padding:26px}
+#l{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-top:14px}#l.one{display:block}
+.card{display:block;background:var(--card);border:1px solid var(--line);border-top:5px solid var(--acc);border-radius:14px;padding:16px;color:var(--ink);text-decoration:none}.card:hover,.card:focus-visible{border-color:var(--acc)}
+.card h2{margin:8px 0 0;font-size:1.15rem}.row{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.tag{font-size:.8rem;border:1px solid var(--line);border-radius:99px;padding:2px 10px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0}.box h3{margin:0 0 6px;font-size:1.05rem}
+.chips button{background:var(--card);color:var(--ink);border-color:var(--line);border-radius:99px}.chips button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--card)}
+.a{color:var(--acc)}.box label{border-bottom:1px solid var(--line);padding:9px 0}
+</style></head><body><main>
+<header class="h"><h1>Erasmus Mundus application tracker</h1><p id="cd" style="font-size:1.25rem"></p><div class="stats" id="st" aria-live="polite"></div>
+<p>Enter your own marks below.</p></header>
+<div class="box"><h3>How to use</h3><ol><li>Enter your IELTS scores and CGPA.</li><li>Open a programme card.</li><li>Tick eligibility and documents as you get them ready.</li><li>Apply on the official site, then mark it as applied.</li></ol><p class="m">Dates and rules can change, and many programmes are not checked yet. Always confirm on the official site.</p></div>
+<p class="m">Dates and English rules come mostly from your spreadsheet and were not all re-checked. Match % is Claude’s judgement of subject and eligibility fit, not your chance of admission or a scholarship. Confirm everything on the official site.</p>
+<fieldset><legend>Your marks</legend><div class="p" id="pf"></div><p class="m">Optional. Enter your scores to see which listed English rules you meet.</p></fieldset>
+<p id="sv" role="status" class="m">Loading saved data…</p>
+<button id="bk">Download backup</button><button id="cs">Download for Google Sheets (CSV)</button><label>Restore a backup <input type="file" id="im" accept=".json"></label>
+<input id="q" type="search" placeholder="Search programmes" aria-label="Search programmes">
+<div class="chips" id="ch" role="group" aria-label="Sort and filter"></div>
+<div id="l"></div><p class="m">Tick an item when it is done or the official site says it is not needed.</p>
+</main><script>
+// deadline|short|full name|url|window|English|match|why it fits / gaps|programme-specific items
+const R=`2026-12-15|NEURASMUS|Neuroscience joint master|https://www.neurasmus.u-bordeaux.fr/|1 Sep – 15 Dec 2026, 12:00|6.5, none below 6|0|Requires basic biology, chemistry and mathematics.|
+2026-12-15|CYBERMACS|Applied Cybersecurity|https://cybermacs.eu/admission-requirements-and-documents/|1 Sep – 15 Dec|TOEFL is listed; check if IELTS is accepted|0|The site was reported under maintenance; check it is available.|
+2027-01-04|CyberSure|Cybersecurity and Assurance|https://www.cybersure-master.eu/admission/requirements|16 Nov 2026 – 4 Jan 2027|6.5, minimum 6.0|0||
+2027-01-05|CoDaS|Communications Engineering and Data Science|https://www.unite-codas-master.eu/admission.html|1 Dec 2026 – 5 Jan 2027, 15:00; 2 Jan is also listed for uploads, so aim for 2 Jan|6.5, writing 6.0|0||Motivation video;Reference letters
+2027-01-07|SustAgri|Technologies for agriculture|https://sustagri-em.eu/|23 Nov 2026 – 7 Jan 2027|6.0, none below 5.5|0|Agriculture, computing, environmental and civil engineering or similar degrees.|
+2027-01-08|REPLAY|Game technology master|https://www.replaymasters.eu/admissions-and-requirements.html|7 Oct 2026 – 8 Jan 2027|6.0|0||
+2027-01-11|DEAI|Data Engineering and AI|https://deai.ulb.be/home/learn-more-deai/faq/|20 Oct 2026 – 11 Jan 2027; references by 18 Jan|B2|0||Reference letters
+2027-01-12|EDISS|Data-intensive Intelligent Software Systems|https://www.master-ediss.eu/admission-requirements/|16 Nov 2026 – 12 Jan 2027, 15:00|6.5, none below 6|0||
+2027-01-12|Imaging|Joint Master in Imaging|https://www.emjm-imaging.eu/application-and-admission/|23 Nov 2026 – 12 Jan 2027|6.0; MOI may be accepted|0||
+2027-01-13|IMLEX|Imaging and Light in Extended Reality|https://www.imlex.org/|2 Dec 2026 – 13 Jan 2027|6.5|0||Motivation video answering set questions
+2027-01-17|EMILDAI|Law, Data and AI|https://emildai.eu/admissions/how-to-apply/|16 Nov 2026 – 17 Jan 2027|6.5|0||
+2027-01-29|EMLDS|Linguistic Data Science|https://emlds.fcsh.unl.pt/for-applicants/application-submission/|24 Nov 2026 – 29 Jan 2027, 23:59 WET|6.5|0|Scoring: academic and experience 40%, motivation letter 35%, references 25%.|ID, diploma, full transcript;Motivation letter (35% of score);Recommendation letters (25% of score)
+2027-02-02|IPCV|Image Processing and Computer Vision|https://ipcv.eu/application-and-selection/application/|1 Nov 2026 – 2 Feb 2027, noon Paris|6.5, none below 6|0||Motivation video;Motivation letter (500 words; confirm);Attested copies;Proof of place of residence
+2027-02-02|AISS|AI for Sustainable Society|https://aissprogram.eu/|2 Dec 2026 – 2 Feb 2027|6.5, none below 5.5|0||Motivation video;Self-funding plan;Portfolio
+2027-02-05|NeuroData|NeuroData joint master|https://www.neurodata-master.org/application-requirments/|15 Nov 2026 – 5 Feb 2027|6.5|0||Residence proof issued within 12 months before deadline
+2027-02-08|Haaga-Helia|AI for Business Transformation (MBA)|https://www.haaga-helia.fi/en/master-k/joint-degree-programme-ai-business-transformation-master-business-administration|25 Jan – 8 Feb 2027; studies start 2028|6.0|0|Requires 2 years of work experience.|
+2027-02-12|MULTICOM|Human Multimodal Communication|https://multicom-em.eu/|1 Nov 2026 – 12 Feb 2027|7.5 listed|0||
+2027-02-15|META4.0|Manufacturing 4.0|https://www.master-meta4-0.eu/|15 Nov – 15 Feb|B2 / 6.5|0|Asks for a mechanics, materials or mechatronics background.|
+2027-02-19|MAIA|Medical Image Analysis and CAD|https://maiamaster.org/|Closes 19 Feb (year assumed 2027)|6.5|0||
+2027-02-21|EMMAH|Medical Technology and Healthcare Business|https://master-emmah.eu/|20 Nov – 21 Feb|6.0–6.5|0|Asks mainly for health or biomedical degrees.|
+2027-02-26|MathsDisc|Mathematical Modelling, Simulation and Data Science|https://www.mathsdisc.eu/admission/how-to-apply/|16 Dec 2026 – 26 Feb 2027, 17:00 CET|6.5|0||
+2027-03-01|EMINENT|Embedded Intelligence Nanosystems|https://eminent-master.eu/|1 Nov 2026 – 1 Mar 2027|6.5, none below 6|0||
+2027-03-15|Microscopy + AI|Advanced Microscopy with AI|https://microscom.eu/|15 Dec 2026 – 15 Mar 2027|6.5, none below 6.0|0||
+2027-03-26|FAME-AI|Advanced Materials with AI|https://www.fame-master.eu/|23 Nov 2026 – 26 Mar 2027|6.5, writing 5.5|0|Asks for a science, technology or engineering degree related to materials.|Official template
+2027-03-31|Cybersecurity EMJM|Joint master in cybersecurity|https://www.service4mobility.com/europe/BewerbungServlet?identifier=VANNES04&kz_bew_pers=S&kz_bew_art=IN&aust_prog=ERASMUS_MUNDUS&sprache=en|Until 31 Mar 2027|5.5|0||
+2027-05-06|EMAI|European Master in AI (UPF)|https://www.upf.edu/web/emai/access-admission|Fee waiver round to 2 Feb 2027; self-funded round to 6 May 2027 (confirm the date)|6.5 in every band + C1|0||
+9999|IMETE|Environmental Technology and Engineering|https://www.imete.eu/applications-and-scholarships|Not listed|Not listed|0||
+9999|Nano|Nanoscience joint master|https://www.emm-nano.org/|Not listed|Not listed|0||`.split('\n').map(x=>x.split('|'));
+const std=['Passport','Degree certificate','Transcript','CV (programme-specific)','Motivation letter','Recommendation letter 1','Recommendation letter 2','IELTS result','MOI certificate (if accepted or requested)'];
+const elig=['My degree field is accepted','My credits meet the minimum (often 180 ECTS)','My English score meets the rule','I checked the deadline on the official site','I checked scholarship eligibility and rules'];
+let S={};try{S=JSON.parse(localStorage.getItem('em')||'{}')}catch(e){}
+let DOC=null,timer,chain=Promise.resolve(),ready=false;
+const local=()=>{try{localStorage.setItem('em',JSON.stringify(S));return true}catch(e){return false}};
+const say=t=>sv.textContent=t;
+function push(){if(!DOC){say(local()?'Saved in this browser only. Download a backup to keep a copy.':'Could not save. Download a backup now.');return}
+const body={j:JSON.stringify(S)};chain=chain.then(()=>DOC.set(body)).then(()=>say('Saved to your Claude account.'),()=>say('Account save failed. Saved in this browser only; download a backup.'))}
+const save=()=>{S._t=Date.now();local();if(!ready)return;say('Saving…');clearTimeout(timer);timer=setTimeout(push,700)};
+const P=()=>S._p||(S._p={Overall:'',Listening:'',Reading:'',Writing:'',Speaking:'',CGPA:''});
+// overall, lowest band, writing minimum 
+const RULE={NEURASMUS:[6.5,6],CyberSure:[6.5,6],CoDaS:[6.5,0,6],SustAgri:[6,5.5],REPLAY:[6],EDISS:[6.5,6],Imaging:[6],IMLEX:[6.5],EMILDAI:[6.5],EMLDS:[6.5],IPCV:[6.5,6],AISS:[6.5,5.5],NeuroData:[6.5],'Haaga-Helia':[6],MULTICOM:[7.5],'META4.0':[6.5],MAIA:[6.5],EMMAH:[6],MathsDisc:[6.5],EMINENT:[6.5,6],'Microscopy + AI':[6.5,6],'FAME-AI':[6.5,0,5.5],'Cybersecurity EMJM':[5.5],EMAI:[6.5,6.5]};
+function eng(k){const u=RULE[k],p=P();if(!u)return['y','Check the rule on the official site'];const b=['Listening','Reading','Writing','Speaking'].map(x=>+p[x]);
+if(!+p.Overall||(u[1]&&b.some(x=>!x))||(u[2]&&!+p.Writing))return['y','Enter your IELTS marks'];
+const ok=+p.Overall>=u[0]&&(!u[1]||Math.min(...b)>=u[1])&&(!u[2]||+p.Writing>=u[2]);return ok?['g','Your marks meet the listed rule']:['r','Your marks are below the listed rule']}
+function cg(k){const m=+get(k).min,c=+P().CGPA;return !m?'Enter the minimum if the site states one':!c?'Enter your CGPA':c>=m?'Your CGPA meets it':'Your CGPA is below it'}
+function file(name,data){(async()=>{try{const d=window.claude&&await claude.use('downloads');if(d){await d.save({filename:name,data});return}const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data]));a.download=name;a.click()}catch(e){say('Download was cancelled or unavailable.')}})()}
+const get=k=>S[k]||(S[k]={c:{},done:false,note:''});
+// researched 11 Dec 2026: [source, requirements, documents, advice for this profile]
+const INFO={
+EMLDS:['Official How to Apply page',['Bachelor completed by the deadline, at least 180 ECTS (provisional certificates not accepted)','English: IELTS 6.5, or a Medium of Instruction certificate'],['Passport or identity card','Bachelor degree diploma (if it shows a final grade: grading scale and 0–100 conversion)','Transcript with grading scale and official 0–100 conversion','CV in English','Motivation letter, max 500 words: career goals, research interests, study pathway','English proof or MOI certificate','Recommendation letter 1, signed and addressed to EMLDS','Recommendation letter 2, signed and addressed to EMLDS'],'Ask your university for the 0–100 grade conversion early. Apply through Inforestudante. This call is only for scholarship applicants; one application each. Scoring: academic and experience 40%, motivation letter 35%, references 25%.'],
+EDISS:['Official admission requirements page',['Bachelor of at least 180 ECTS in computer science, software engineering or similar','IELTS Academic 6.5, no band below 6 (not the online version)','Courses in programming, algorithms, architecture, networks, software engineering and maths'],['Degree certificate: certified or legalised scan, plus authorised English translation if not in English','Transcript: certified or legalised scan, plus translation if needed','CGPA, maximum CGPA and grading scale','Diploma supplement (if available)','IELTS result with test report form number','Passport colour copy','CV on the EDISS template','Proof for every experience listed in the CV','Academic recommendation letter 1','Academic recommendation letter 2','Motivation video, 2 minutes ± 30 seconds: motivation, interest area, why your background fits','Publication and award certificates'],'A Medium of Instruction certificate replaces the English test only for degrees from the countries named on the official page. Collect a certificate for every job, project and publication you list. Apply on Studyinfo.fi; deadline 12 January 2027.'],
+AISS:['Official AISS pages',['Bachelor in a relevant field','IELTS 6.5, no band below 5.5 (check Tallinn University’s English rules)'],['Degree and transcript (certified translation if not in English or Estonian)','Passport','English proof','CV','Motivation video link, max 1 min 30 s, you on camera, not sped up','Portfolio as a separate file, up to 5 works with your contribution to each','Self-funding plan'],'Choose up to five strong works and explain your own contribution to each. Documents count 50% and interview 50%. Apply on DreamApply.'],
+IPCV:['ipcv.eu pages that may be from an earlier intake',['Bachelor (180 ECTS) in computer science, maths, engineering or signal processing','Average grade at least Good','English B2, for example IELTS 6.5'],['Europass CV','Degree in English and original language','Transcripts in English and original language, with grading scale','Motivation letter (site says max 1000 words; 500 is also listed, so check)','English certificate','Passport copy','Passport-size photograph','Proof of residence ','Work certificate','Motivation video (may be asked in round two)','Two recommendation letters (may be asked in round two)'],'Confirm this list on the current application page before you upload.'],
+DEAI:['third-party summaries, not the official site',['Bachelor of 180 ECTS, ideally computer science','English B2'],['Passport','Degree certificate','Transcript','CV','Cover letter (it is scored)','English B2 proof','Reference letters (by 18 January 2027)'],'Apply by 11 January 2027. Read the official application manual before submitting.']};
+const rows=r=>INFO[r[1]];
+const elig2=r=>rows(r)?rows(r)[1]:elig;
+const items=r=>rows(r)?rows(r)[2]:std.concat(r[8]?r[8].split(';'):[]);
+const box=(r,t)=>`<label><input type="checkbox" data-k="${r[1]}" data-i="${t}" ${get(r[1]).c[t]?'checked':''}><span>${t}</span></label>`;
+const count=r=>{const a=elig2(r).concat(items(r));return[a.filter(t=>get(r[1]).c[t]).length,a.length]};
+function stats(){const d=R.filter(r=>get(r[1]).done).length,w=R.filter(r=>!get(r[1]).done&&count(r)[0]).length;st.innerHTML=`<span>${R.length} programmes</span><span>${Object.keys(INFO).length} researched</span><span>${w} in progress</span><span>${d} applied</span>`}
+let sort='d',view='all';
+const when=r=>{if(r[0]=='9999')return'Deadline unknown';const t=new Date(r[0]+'T23:59:00'),k=Math.ceil((t-Date.now())/864e5);return t.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})+(k<0?' (closed)':' ('+k+' days)')};
+function countdown(){const now=new Date(),t0=new Date(now.getFullYear(),now.getMonth(),now.getDate());const left=r=>Math.round((new Date(r[0]+'T00:00:00')-t0)/864e5);const a=R.filter(r=>r[0]!='9999'&&left(r)>=0).sort((x,y)=>x[0].localeCompare(y[0]));if(!a.length){cd.textContent='All listed deadlines have passed.';return}const n=a[0],z=a[a.length-1];const day=r=>new Date(r[0]+'T00:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});cd.innerHTML=`<b style="font-size:2.4rem">${left(z)} days</b> left until the last deadline<br><span class="m">Last: ${z[1]}, ${day(z)}${z[1]=='EMAI'?' (self-funded round; its fee-waiver round closes 2 Feb 2027)':''}<br>Next to close: ${n[1]}, ${day(n)} (${left(n)} days)</span>`}
+function draw(){countdown();stats();const i=+(location.hash.match(/^#p-(\d+)/)||[])[1],r=R[i],one=!!r;l.className=one?'one':'';ch.hidden=q.hidden=one;
+ch.innerHTML=[['sort','d','By deadline'],['sort','m','English rule met first'],['view','all','All'],['view','info','Researched'],['view','todo','Not applied'],['view','done','Applied']].map(a=>`<button data-t="${a[0]}" data-v="${a[1]}" aria-pressed="${(a[0]=='sort'?sort:view)==a[1]}">${a[2]}</button>`).join('');
+if(one){const g=get(r[1]),n=rows(r),[c,z]=count(r);
+l.innerHTML=`<p><a class="a" href="#all">Back to all programmes</a></p><div class="box"><h2>${r[1]}: ${r[2]}</h2><p><b>${when(r)}</b><br>Window: ${r[4]}</p><p>${r[7]}</p><b class="${eng(r[1])[0]}">${eng(r[1])[1]}</b><progress max="${z}" value="${c}"></progress><span class="m">${c} of ${z} ready</span></div>
+<div class="box ${n&&r[1]!='DEAI'&&r[1]!='IPCV'?'g':'y'}">${n?'Source: '+n[0]+', read 11 Dec 2026.':'Not checked on the official site yet. The lists below are generic.'}</div>
+${n?`<div class="box"><h3>What to do</h3><p>${n[3]}</p></div>`:''}
+<div class="box"><h3>Eligibility</h3>${elig2(r).map(t=>box(r,t)).join('')}</div><div class="box"><h3>Documents to prepare</h3>${items(r).map(t=>box(r,t)).join('')}</div>
+<div class="box"><label>Minimum CGPA on official site, if any<input class="min" type="number" step="0.01" min="0" max="4" data-m="${r[1]}" value="${+g.min||''}"></label><p class="m">${cg(r[1])}</p><textarea rows="3" data-n="${r[1]}" placeholder="Notes">${g.note.replace(/</g,'&lt;')}</textarea><a class="go" href="${r[3]}" target="_blank" rel="noopener">Open official site</a> <button data-done="${r[1]}" ${!g.done&&c<z?'disabled':''}>${g.done?'Undo applied':'Mark as applied'}</button></div>`;return}
+const t0=q.value.toLowerCase();
+l.innerHTML=R.filter(r=>(view=='all'||view=='info'&&rows(r)||view=='done'&&get(r[1]).done||view=='todo'&&!get(r[1]).done)&&(r[1]+' '+r[2]).toLowerCase().includes(t0)).sort((a,b)=>(sort=='m'?(eng(a[1])[0]=='g'?0:1)-(eng(b[1])[0]=='g'?0:1):0)||a[0].localeCompare(b[0])).map(r=>{const[c,z]=count(r);return`<a class="card" href="#p-${R.indexOf(r)}"><div class="row"><span class="tag">${rows(r)?'Researched':'Not checked'}</span><span class="${eng(r[1])[0]}" style="font-size:.8rem">${+P().Overall?eng(r[1])[1]:''}</span></div><h2>${r[1]}</h2><p class="m">${r[2]}</p><p><b>${when(r)}</b></p><progress max="${z}" value="${c}"></progress><span class="m">${get(r[1]).done?'Applied':c+' of '+z+' ready'}</span></a>`}).join('')||'<p>No programmes match.</p>'}
+ch.onclick=e=>{const d=e.target.dataset;if(!d.t)return;if(d.t=='sort')sort=d.v;else view=d.v;draw()};
+onhashchange=()=>{draw();scrollTo(0,0)};
+l.addEventListener('change',e=>{const d=e.target.dataset;if(!d.k||!d.i)return;get(d.k).c[d.i]=e.target.checked;save();draw()});
+l.addEventListener('input',e=>{const k=e.target.dataset.n;if(k){get(k).note=e.target.value;save()}});
+l.addEventListener('click',e=>{const k=e.target.dataset.done;if(k){get(k).done=!get(k).done;save();draw()}});
+q.oninput=draw;
+l.addEventListener('change',e=>{const k=e.target.dataset.m;if(k){get(k).min=e.target.value;save();draw()}});
+function marks(){pf.innerHTML=Object.keys(P()).map(k=>`<label>${k=='CGPA'?'CGPA (of 4)':'IELTS '+k}<input type="number" min="0" max="${k=='CGPA'?4:9}" step="${k=='CGPA'?0.01:0.5}" data-p="${k}" value="${+P()[k]||''}"></label>`).join('')}
+pf.onchange=e=>{P()[e.target.dataset.p]=e.target.value;save();draw()};
+bk.onclick=()=>file('erasmus-backup.json',JSON.stringify(S));
+cs.onclick=()=>{const c=v=>{v=String(v??'');if(/^[=+\-@]/.test(v))v="'"+v;return'"'+v.replace(/"/g,'""')+'"'};file('erasmus-tracker.csv',[['Programme','Deadline','Ticked','Total','Applied','Notes','Link']].concat(R.map(r=>[r[1],r[0]=='9999'?'':r[0],...count(r),get(r[1]).done?'Yes':'No',get(r[1]).note,r[3]])).map(x=>x.map(c).join(',')).join('\n'))};
+im.onchange=async()=>{try{const x=JSON.parse(await im.files[0].text());if(!x||typeof x!='object')throw 0;S=x;save();marks();draw()}catch(e){say('That file is not a valid backup.')}im.value=''};
+marks();draw();
+const lock=v=>{l.inert=pf.inert=im.disabled=v};lock(!!window.claude);
+(async()=>{try{if(window.claude){const[db,user]=await Promise.all([claude.use('db'),claude.use('user')]);const id=user&&await user.id();if(db&&id){const d=db.doc('data/users/'+id+'/state'),snap=await d.get();DOC=d;
+if(snap.exists){const x=JSON.parse(snap.data().j);if((x._t||0)>=(S._t||0)){S=x;local()}}}}}catch(e){DOC=null}
+ready=true;lock(false);marks();draw();if(DOC){S._t?push():say('Account saving is on.')}else say('Saving in this browser only. Download a backup to keep a copy.')})();
+</script></body></html>
