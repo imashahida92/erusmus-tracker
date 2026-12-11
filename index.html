@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Erasmus Mundus Application Tracker</title>
-<meta name="claude:search" content="A deadline-sorted tracker of Erasmus Mundus master's programmes. Open a programme to see its window, English requirement, document checklist and a link to the official site.">
+<meta name="description" content="Track Erasmus Mundus programmes, deadlines, eligibility, English requirements and application documents.">
 <style>
 :root{box-sizing:border-box;--bg:#eef1f6;--card:#fff;--ink:#14213d;--mute:#53607a;--line:#c9d1e0;--good:#17694a;--mid:#8a5a00;--bad:#a52a2a;color-scheme:light;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1525;--card:#172138;--ink:#e8edf8;--mute:#a4b0c9;--line:#2c3a5a;--good:#6fd3a6;--mid:#f0bd55;--bad:#ff9a90;color-scheme:dark}}
@@ -22,7 +22,7 @@ textarea{font:inherit;width:100%;margin-top:8px;background:var(--bg);color:var(-
 .p{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin:10px 0}.p label{display:block;font-size:.85rem}.p input,.min{font:inherit;width:100%;padding:7px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:6px}
 :root{--acc:#3346d3}@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--acc:#9aa8ff}}:root[data-theme="dark"]{--acc:#9aa8ff}
 main{max-width:1040px}header.h{background:linear-gradient(135deg,#14213d,#3346d3);padding:26px}
-#l{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-top:14px}#l.one{display:block}
+#pf{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0}#pf label{display:block;font-size:.85rem;color:var(--mute)}#pf input{display:block;width:100%;margin-top:5px;padding:9px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit}#themeToggle{background:#ffffff18;color:#fff;border:1px solid #ffffff55;border-radius:999px}#l{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-top:14px}#l.one{display:block}
 .card{display:block;background:var(--card);border:1px solid var(--line);border-top:5px solid var(--acc);border-radius:14px;padding:16px;color:var(--ink);text-decoration:none}.card:hover,.card:focus-visible{border-color:var(--acc)}
 .card h2{margin:8px 0 0;font-size:1.15rem}.row{display:flex;justify-content:space-between;gap:8px;align-items:center}
 .tag{font-size:.8rem;border:1px solid var(--line);border-radius:99px;padding:2px 10px}
@@ -30,13 +30,13 @@ main{max-width:1040px}header.h{background:linear-gradient(135deg,#14213d,#3346d3
 .chips button{background:var(--card);color:var(--ink);border-color:var(--line);border-radius:99px}.chips button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--card)}
 .a{color:var(--acc)}.box label{border-bottom:1px solid var(--line);padding:9px 0}
 </style></head><body><main>
-<header class="h"><h1>Erasmus Mundus application tracker</h1><p id="cd" style="font-size:1.25rem"></p><div class="stats" id="st" aria-live="polite"></div>
+<header class="h"><h1>Erasmus Mundus application tracker</h1><p id="cd" style="font-size:1.25rem"></p><div class="stats" id="st" aria-live="polite"></div><button id="themeToggle" type="button" aria-label="Change colour theme">🌙 Dark mode</button>
 <p>Enter your own marks below.</p></header>
 <div class="box"><h3>How to use</h3><ol><li>Filter by focus area.</li><li>Open a programme card.</li><li>Tick eligibility and documents as you get them ready.</li><li>Apply on the official site, then mark it as applied.</li></ol><p class="m">Dates and rules can change, and many programmes are not checked yet. Always confirm on the official site.</p></div>
 <p class="m">Dates and English rules come mostly from your spreadsheet and were not all re-checked. Match % is Claude’s judgement of subject and eligibility fit, not your chance of admission or a scholarship. Confirm everything on the official site.</p>
-<div id="pf" hidden></div>
+<section class="box"><h3>Your English test and academic marks</h3><p class="m">Enter your scores to compare them with the listed programme requirements. This is an initial check, not an admission decision.</p><div id="pf"></div><p class="m" id="markHint">Your marks are stored in this browser.</p></section>
 <p id="sv" role="status" class="m">Loading saved data…</p>
-<button id="bk">Download backup</button><button id="cs">Download for Google Sheets (CSV)</button><label>Restore a backup <input type="file" id="im" accept=".json"></label>
+<button id="bk">Download backup</button><button id="cs">Download for Google Sheets (CSV)</button><p class="m">Your progress is saved in this browser on this device. Download a JSON backup regularly to keep it safe or transfer it to another device.</p><label>Restore a backup <input type="file" id="im" accept=".json"></label>
 <input id="q" type="search" placeholder="Search programmes" aria-label="Search programmes">
 <div class="chips" id="ch" role="group" aria-label="Sort and filter"></div>
 <div id="l"></div><p class="m">Tick an item when it is done or the official site says it is not needed.</p>
@@ -72,6 +72,27 @@ const R=`2026-12-15|NEURASMUS|Neuroscience joint master|https://www.neurasmus.u-
 9999|Nano|Nanoscience joint master|https://www.emm-nano.org/|Not listed|Not listed|0||`.split('\n').map(x=>x.split('|'));
 const std=['Passport','Degree certificate','Transcript','CV (programme-specific)','Motivation letter','Recommendation letter 1','Recommendation letter 2','IELTS result','MOI certificate (if accepted or requested)'];
 const elig=['My degree field is accepted','My credits meet the minimum (often 180 ECTS)','My English score meets the rule','I checked the deadline on the official site','I checked scholarship eligibility and rules'];
+// Theme preference: system, light or dark. Saved independently from tracker data.
+const themeButton=document.getElementById('themeToggle');
+function applyTheme(mode){
+  const resolved=mode==='system'?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):mode;
+  document.documentElement.dataset.theme=resolved;
+  localStorage.setItem('em-theme',mode);
+  themeButton.textContent=mode==='system'?'🖥 System theme':mode==='light'?'🌙 Dark mode':'☀️ Light mode';
+  themeButton.setAttribute('aria-label','Current theme: '+mode+'. Click to change theme.');
+}
+let themeMode='system';
+try{themeMode=localStorage.getItem('em-theme')||'system'}catch(e){}
+applyTheme(themeMode);
+themeButton.addEventListener('click',()=>{
+  themeMode=themeMode==='system'?'light':themeMode==='light'?'dark':'system';
+  applyTheme(themeMode);
+});
+if(window.matchMedia){
+  matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',()=>{
+    if(themeMode==='system')applyTheme('system');
+  });
+}
 let S={};try{S=JSON.parse(localStorage.getItem('em')||'{}')}catch(e){}
 let DOC=null,timer,chain=Promise.resolve(),ready=false;
 const local=()=>{try{localStorage.setItem('em',JSON.stringify(S));return true}catch(e){return false}};
@@ -135,5 +156,5 @@ marks();draw();
 const lock=v=>{l.inert=pf.inert=im.disabled=v};lock(!!window.claude);
 (async()=>{try{if(window.claude){const[db,user]=await Promise.all([claude.use('db'),claude.use('user')]);const id=user&&await user.id();if(db&&id){const d=db.doc('data/users/'+id+'/state'),snap=await d.get();DOC=d;
 if(snap.exists){const x=JSON.parse(snap.data().j);if((x._t||0)>=(S._t||0)){S=x;local()}}}}}catch(e){DOC=null}
-ready=true;lock(false);marks();draw();if(DOC){S._t?push():say('Account saving is on.')}else say('Saving in this browser only. Download a backup to keep a copy.')})();
+ready=true;lock(false);marks();draw();if(DOC){S._t?push():say('Account saving is on.')}else say('Saved in this browser only. Use Download backup to move your tracker to another device.')})();
 </script></body></html>
